@@ -441,8 +441,12 @@ def fmt_time(ms):
     return f'{m}:{s - 60 * m:06.3f}'
 
 
-LEAD_MS = 300      # driver start-up + the 250 ms pre-roll sequence of the song script
 TICK_MS = 5        # driver tick: IOP hard timer, compare 720 at sysclock / 256
+TICK_FRAMES = 240  # the same tick in 48 kHz sample frames
+# 48 kHz frames from the start of the output to the driver's first timer tick
+# (tick 0), as Highly Experimental plays the set: driver start-up after boot.
+FIRST_TICK_FRAMES = 2428
+PREROLL_MS = 250   # silent first sequence of every looping song script
 FADE_S = 10
 JINGLE_TAIL_MS = 2000
 
@@ -479,15 +483,23 @@ def song_cfg(n):
     return struct.pack('<III', word, 0, 0)
 
 
+def tick_ms(tick):
+    """Output time of driver tick `tick`, rounded up to a whole millisecond
+    (the length tag's resolution), so it is never before the tick."""
+    return -(-(FIRST_TICK_FRAMES + TICK_FRAMES * tick) * 1000 // 48000)
+
+
 def song_length(bank, song):
-    """-> (length ms, fade s). Looping songs: intro + 2 loops, ending on the
-    driver tick that starts pass 3 (an event at t ms after the intro start is
-    played on tick ceil(t / 5)); jingles: once plus the release tail."""
+    """-> (length ms, fade s). An event at sequence time T ms (counted from the
+    start of the song script, pre-roll included) is played on driver tick
+    ceil(T / 5). Looping songs: intro + 2 loops, ending on the tick that starts
+    pass 3; jingles (no pre-roll): the tick of the sequence end plus the
+    release tail."""
     intro, loop, _ = song_timeline(bank, song)
     if loop is None:
-        return LEAD_MS + intro + JINGLE_TAIL_MS, 0
-    t = intro + 2 * loop
-    return LEAD_MS + TICK_MS * -(-t // TICK_MS), FADE_S
+        return tick_ms(-(-intro // TICK_MS)) + JINGLE_TAIL_MS, 0
+    t = PREROLL_MS + intro + 2 * loop
+    return tick_ms(-(-t // TICK_MS)), FADE_S
 
 
 def check_game(game_dir):

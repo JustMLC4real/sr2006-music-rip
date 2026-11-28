@@ -96,11 +96,13 @@ The `sr2006.irx` module is assembled by a small MIPS assembler in this repositor
 
 ### Timing and loops
 
-The driver runs on an IOP hardware timer of exactly 5 ms. Each tick, the sequencer advances 5 ms and plays every event that is due, so notes always start on a 5 ms grid. Its time counter runs on across the end of a sequence, so there is no drift: on average a loop lasts exactly as long as in the data.
+The driver runs on an IOP hardware timer of exactly 5 ms. Each tick, the sequencer plays every event that is due and then advances 5 ms, so an event at sequence time T ms (counted from the start of the song script) is played on tick ceil(T / 5) and notes always start on a 5 ms grid. Its time counter runs on across the end of a sequence, so there is no drift: on average a loop lasts exactly as long as in the data.
 
-When the loop length is not a multiple of 5 ms (tracks 01, 03, 04, 06 and 07), each pass falls on the grid a little differently. Single notes can then be up to 5 ms earlier or later from pass to pass, and the pattern repeats after 5 passes. This is how the game plays them too.
+When the loop length is not a multiple of 5 ms (tracks 01, 03, 04, 06 and 07), each pass falls on the grid a little differently. Single notes can then be up to 5 ms earlier or later from pass to pass, and this timing pattern repeats after 5 passes. This is how the game plays them too.
 
-The length tag of each looping track ends on the driver tick that starts the third pass, so the fade begins right after two full loops.
+The sound of a pass never repeats exactly, not even when the loop is a multiple of 5 ms. The driver picks free voices as it goes, so the same note lands on another voice in the next pass, and the moment within the tick at which it writes a note varies by a few CPU cycles, which can move the note's start by one sample. Race Day also gets a small random detune per note.
+
+The length tag of each looping track ends on the driver tick that starts the third pass (rounded up to the tag's 1 ms resolution), so the fade begins right after two full loops. In Highly Experimental the driver's first tick comes 2428 samples (50.583 ms) after the start of the output; the music of a looping song starts 50 ticks later, after the 250 ms pre-roll.
 
 ### The sound bank
 
