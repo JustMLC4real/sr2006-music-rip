@@ -37,15 +37,11 @@ python sr2006_music_rip.py "path/to/game" -o "path/to/output" --no-midi --no-sam
 
 Options: `--no-psf2`, `--no-midi`, `--no-samples`, `--version`, `--help`.
 
-## Playing the PSF2 set
+## Listening
 
-Use [foobar2000](https://www.foobar2000.org/) with the [PSF Decoder component (foo_input_psf)](https://wiki.hydrogenaudio.org/index.php?title=Foobar2000:Components/PSF_Decoder_(foo_input_psf)), or another player based on the Highly Experimental emulator. Open the `.minipsf2` files; `sr2006.psf2lib` must stay in the same folder.
+For audio files, use [sr2006-music-render](https://github.com/JustMLC4real/sr2006-music-render). It renders the tracks to FLAC with the game's own sound driver in the Highly Experimental emulator, with nothing between the emulated sound chip and the file, and loops them exactly.
 
-- **Normal playback:** each looping track plays the intro, the loop twice and a 10-second fade, then stops.
-- **Endless, like in the game:** in foobar2000 go to *Preferences → Playback → Decoding → PSF Decoder* and tick **Force all songs to play indefinitely**, then stop playback and start the track again. The driver then keeps jumping back to the loop point by itself. foobar2000 still shows the tagged length as the duration; the time just keeps counting past it.
-- The two jingles play once. With the endless setting on, they keep playing silence afterwards.
-
-For FLAC files, use [sr2006-music-render](https://github.com/JustMLC4real/sr2006-music-render): it renders the tracks with the same emulator, without a player in between, and loops them exactly. Converting the PSF2 set with a player is not recommended: the result depends on the player's settings (length, fade, silence at the start and end, volume, ReplayGain), and a test conversion in foobar2000 came out louder than the emulator's own output, clipped, and cut the jingles off before they had died away.
+The PSF2 set opens in PSF players based on Highly Experimental (`sr2006.psf2lib` must stay in the same folder as the `.minipsf2` files). A player adds its own handling of length, fade, silence and volume, so what it plays or converts is not exactly what the driver produces.
 
 ## Track list
 
