@@ -125,7 +125,7 @@ def gui():
 
     box = ttk.LabelFrame(frm, text='Make', padding=8)
     box.grid(row=2, column=0, columnspan=3, sticky='ew', pady=10)
-    ttk.Checkbutton(box, text='PSF2 set  (play in foobar2000 with foo_input_psf; loops like the game)',
+    ttk.Checkbutton(box, text='PSF2 set  (the game\'s own sound driver with the original bank; for FLAC use sr2006-music-render)',
                     variable=opt['psf2']).pack(anchor='w')
     ttk.Checkbutton(box, text='MIDI files  (sequences with loopStart / loopEnd markers)',
                     variable=opt['midi']).pack(anchor='w')
