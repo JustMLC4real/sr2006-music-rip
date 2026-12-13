@@ -45,7 +45,7 @@ Use [foobar2000](https://www.foobar2000.org/) with the [PSF Decoder component (f
 - **Endless, like in the game:** in foobar2000 go to *Preferences → Playback → Decoding → PSF Decoder* and tick **Force all songs to play indefinitely**, then stop playback and start the track again. The driver then keeps jumping back to the loop point by itself. foobar2000 still shows the tagged length as the duration; the time just keeps counting past it.
 - The two jingles play once. With the endless setting on, they keep playing silence afterwards.
 
-To get FLAC or WAV files, convert the PSF2 files with your player, for example foobar2000's *Convert* function.
+For FLAC files, use [sr2006-music-render](https://github.com/JustMLC4real/sr2006-music-render): it renders the tracks with the same emulator, without a player in between, and loops them exactly. Converting the PSF2 set with a player is not recommended: the result depends on the player's settings (length, fade, silence at the start and end, volume, ReplayGain), and a test conversion in foobar2000 came out louder than the emulator's own output, clipped, and cut the jingles off before they had died away.
 
 ## Track list
 
